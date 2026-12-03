@@ -12,7 +12,7 @@ export default async function AppLayout({
 }) {
   const [session, { locale }] = await Promise.all([auth(), params]);
 
-  if (!session) {
+  if (!session?.user?.id) {
     redirect(`/${locale}/auth/sign-in`);
   }
 

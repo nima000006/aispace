@@ -34,6 +34,9 @@ A modern, bilingual (English + Persian/RTL) AI productivity platform built with 
 ```bash
 npm install
 cp .env.example .env.local
+# Fill AUTH_SECRET, DATABASE_URL and DIRECT_URL using a disposable local database.
+# Initialize the schema only on that disposable database (not production):
+npx prisma db push
 npm run dev
 ```
 
@@ -69,3 +72,16 @@ npm i -g vercel && vercel
 ```
 
 Set your API keys as environment variables in the Vercel dashboard.
+
+### Email authentication
+
+Set a fresh `AUTH_SECRET` (for example, generate it locally with
+`openssl rand -base64 32`) and provide the Prisma PostgreSQL URLs
+`DATABASE_URL` (runtime) and `DIRECT_URL` (direct connection for schema tools)
+through your environment's secret settings. Never commit actual values.
+
+For review, the `review/aispace-email-auth` branch does not deploy automatically.
+Verify sign-up, sign-in, session persistence, and logout on a disposable database
+using the existing Prisma schema before any protected or production deployment.
+Do not connect a registration test to the production database. This change does
+not configure Google, GitHub, or password-reset email.
