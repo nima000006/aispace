@@ -13,9 +13,10 @@ import { Input } from "@/components/ui/input";
 
 interface AuthPageProps {
   mode: "sign-in" | "sign-up";
+  oauth: { google: boolean; github: boolean };
 }
 
-export function AuthPage({ mode }: AuthPageProps) {
+export function AuthPage({ mode, oauth }: AuthPageProps) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
@@ -73,9 +74,10 @@ export function AuthPage({ mode }: AuthPageProps) {
         email,
         password,
         redirect: false,
+        redirectTo: `/${locale}/dashboard`,
       });
 
-      if (result?.error) {
+      if (!result?.ok || result.error) {
         toast.error(mode === "sign-in" ? "Invalid email or password" : "Sign-in after registration failed");
       } else {
         router.push(`/${locale}/dashboard`);
@@ -139,8 +141,10 @@ export function AuthPage({ mode }: AuthPageProps) {
           )}
 
           {/* OAuth */}
+          {(oauth.google || oauth.github) && (
+          <>
           <div className="space-y-2.5">
-            <Button
+            {oauth.google && <Button
               variant="outline"
               className="w-full gap-3 h-11"
               type="button"
@@ -158,8 +162,8 @@ export function AuthPage({ mode }: AuthPageProps) {
                 </svg>
               )}
               {t("continueWithGoogle")}
-            </Button>
-            <Button
+            </Button>}
+            {oauth.github && <Button
               variant="outline"
               className="w-full gap-3 h-11"
               type="button"
@@ -174,7 +178,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                 </svg>
               )}
               {t("continueWithGitHub")}
-            </Button>
+            </Button>}
           </div>
 
           {/* Divider */}
@@ -188,6 +192,9 @@ export function AuthPage({ mode }: AuthPageProps) {
               </span>
             </div>
           </div>
+
+          </>
+          )}
 
           {/* Email / Password form */}
           <form onSubmit={handleEmailSubmit} className="space-y-3">

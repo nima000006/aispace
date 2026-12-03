@@ -24,7 +24,7 @@ export default auth((req) => {
   const locale = VALID_LOCALES.includes(segments[0]) ? segments[0] : "en";
   const pathAfterLocale = "/" + (VALID_LOCALES.includes(segments[0]) ? segments.slice(1) : segments).join("/");
 
-  const isAuthenticated = !!req.auth;
+  const isAuthenticated = Boolean(req.auth?.user?.id);
   const isAuthRoute = pathAfterLocale.startsWith("/auth");
   const isRoot = pathAfterLocale === "/" || pathAfterLocale === "";
   const isProtected = PROTECTED.some(
